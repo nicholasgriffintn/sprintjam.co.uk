@@ -33,6 +33,7 @@ describe("PlanningRoomRepository game session persistence", () => {
     const capturedMetaRows: Array<Record<string, unknown>> = [];
 
     const tx = {
+      select: () => ({ from: () => ({ all: () => [] }) }),
       insert: vi.fn(() => ({
         values: (values: Record<string, unknown>) => {
           if ("roomKey" in values) {

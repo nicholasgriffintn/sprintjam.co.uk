@@ -240,28 +240,31 @@ export class PlanningRoomRoomDataStore {
         })
         .run();
 
-      tx.delete(roomUsers).run();
-      roomData.users.forEach((user, index) => {
-        tx.insert(roomUsers)
-          .values({
-            userName: user,
-            avatar: roomData.userAvatars?.[user] ?? null,
-            isConnected: roomData.connectedUsers?.[user] ? 1 : 0,
-            isSpectator: 0,
-            ordinal: index,
-          })
-          .run();
-      });
+      const existingUsers = tx
+        .select({
+          userName: roomUsers.userName,
+          workspaceUserId: roomUsers.workspaceUserId,
+        })
+        .from(roomUsers)
+        .all();
+      const workspaceIds = new Map(
+        existingUsers.map(({ userName, workspaceUserId }) => [
+          userName,
+          workspaceUserId,
+        ]),
+      );
 
-      const spectatorStartIndex = roomData.users.length;
-      roomData.spectators?.forEach((user, index) => {
+      tx.delete(roomUsers).run();
+      const members = [...roomData.users, ...(roomData.spectators ?? [])];
+      members.forEach((user, ordinal) => {
         tx.insert(roomUsers)
           .values({
             userName: user,
+            workspaceUserId: workspaceIds.get(user) ?? null,
             avatar: roomData.userAvatars?.[user] ?? null,
             isConnected: roomData.connectedUsers?.[user] ? 1 : 0,
-            isSpectator: 1,
-            ordinal: spectatorStartIndex + index,
+            isSpectator: ordinal >= roomData.users.length ? 1 : 0,
+            ordinal,
           })
           .run();
       });
