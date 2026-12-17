@@ -96,6 +96,23 @@ describe("retro-api-service websocket lifecycle", () => {
     expect(MockWebSocket.instances[1].url).toContain("name=Bob");
   });
 
+  it("ignores a delayed close from a previous socket for the same session", () => {
+    vi.useFakeTimers();
+
+    retroApiService.connectRetroWebSocket("RETRO1", "Alice", () => {});
+    const staleSocket = MockWebSocket.instances[0];
+
+    retroApiService.disconnectRetroWebSocket();
+    retroApiService.connectRetroWebSocket("RETRO1", "Alice", () => {});
+    const activeSocket = MockWebSocket.instances[1];
+
+    staleSocket.onclose?.({ code: 1006, reason: "abnormal" });
+    vi.runAllTimers();
+
+    expect(MockWebSocket.instances).toHaveLength(2);
+    expect(activeSocket.readyState).toBe(MockWebSocket.OPEN);
+  });
+
   it("does not reconnect after the retro session is rejected", () => {
     vi.useFakeTimers();
     const onMessage = vi.fn();

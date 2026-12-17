@@ -25,7 +25,7 @@ export default defineConfig({
   testDir: "./tests/e2e",
   testIgnore: commonTestIgnore,
   grep: shouldRunSmoke ? /@smoke/ : undefined,
-  workers: isCI ? 2 : 4,
+  workers: 2,
   timeout: 15_000,
   expect: {
     timeout: 3_000,

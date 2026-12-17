@@ -163,6 +163,10 @@ export function connectRetroWebSocket(
   };
 
   socket.onclose = (event) => {
+    if (activeSocket !== socket) {
+      return;
+    }
+
     if (event.code === 4003) {
       eventManager.triggerEventListeners("error", {
         type: "error",
@@ -189,7 +193,11 @@ export function connectRetroWebSocket(
       const delay = calculateReconnectDelay(reconnectState);
       incrementReconnectAttempts(reconnectState);
       reconnectTimer = globalThis.setTimeout(() => {
-        if (activeRetroKey !== retroKey || activeUserName !== userName) {
+        if (
+          activeSocket !== socket ||
+          activeRetroKey !== retroKey ||
+          activeUserName !== userName
+        ) {
           return;
         }
 
