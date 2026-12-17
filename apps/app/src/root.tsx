@@ -12,6 +12,7 @@ import type { LinksFunction, LoaderFunctionArgs } from "react-router";
 import { getServerDefaults } from "@sprintjam/utils";
 
 import { AppShell } from "@/components/layout/AppShell";
+import { ThemeScript } from "@/components/layout/ThemeScript";
 import { SessionProvider } from "@/context/SessionContext";
 import { WorkspaceAuthProvider } from "@/context/WorkspaceAuthContext";
 import { AppToastProvider } from "@/components/ui";
@@ -21,28 +22,10 @@ import { loadInitialWorkspaceAuthProfile } from "@/lib/workspace-loaders";
 import { ThemeProvider } from "@/lib/theme-context";
 import type { ServerDefaults } from "@/types";
 
-import "./index.css";
-
-const themeScript = `
-(function () {
-  var storageKey = "sprintjam_theme";
-  var root = document.documentElement;
-  var getPreferredTheme = function () {
-    try {
-      var stored = localStorage.getItem(storageKey);
-      if (stored === "light" || stored === "dark") return stored;
-    } catch (_) {}
-    var prefersDark =
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return prefersDark ? "dark" : "light";
-  };
-  root.classList.remove("light", "dark");
-  root.classList.add(getPreferredTheme());
-})();
-`;
+import stylesheet from "./index.css?url";
 
 export const links: LinksFunction = () => [
+  { rel: "stylesheet", href: stylesheet },
   { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
   {
     rel: "icon",
@@ -86,7 +69,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <ThemeScript />
       </head>
       <body>
         <div id="root" className="root">

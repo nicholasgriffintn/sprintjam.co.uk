@@ -5,6 +5,19 @@ import type { OauthCredentialsItem as DbOauthCredentialsItem } from "@sprintjam/
 
 export type OAuthProvider = "jira" | "linear" | "github";
 
+export const MCP_SCOPES = ["mcp:read", "mcp:write", "offline_access"] as const;
+export type McpScope = (typeof MCP_SCOPES)[number];
+
+export interface McpConsent {
+  handle: string;
+  email: string;
+  clientName: string;
+  clientDomain?: string;
+  redirectHost: string;
+  redirectIsLoopback: boolean;
+  scopes: McpScope[];
+}
+
 export interface ExternalTicketMetadata {
   id?: string;
   key?: string;
