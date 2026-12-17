@@ -1,0 +1,36 @@
+# SprintJam
+
+> SprintJam is a collaborative toolkit for agile teams, with planning poker, standups, retrospectives, decision wheels, and workspace history.
+
+SprintJam runs on Cloudflare Workers and Durable Objects. Teams can create rooms without signing up and share a room link with participants.
+
+## Product
+
+- [Home](https://sprintjam.co.uk/): create or join a room.
+- [Guides](https://sprintjam.co.uk/guides): guidance for using SprintJam.
+- [Integrations](https://sprintjam.co.uk/integrations): Jira, Linear, and GitHub integrations.
+- [FAQ](https://sprintjam.co.uk/faq): common product questions.
+- [Changelog](https://sprintjam.co.uk/changelog): product updates.
+- [Privacy](https://sprintjam.co.uk/privacy): privacy information.
+- [Terms](https://sprintjam.co.uk/terms): terms of use.
+- [Sitemap](https://sprintjam.co.uk/sitemap.xml): public site pages.
+
+## Planning poker
+
+Planning rooms support Fibonacci and other voting scales, structured voting, ticket queues, moderator controls, hidden and revealed votes, timers, consensus insights, and session recaps. Participants vote in real time over WebSockets.
+
+## MCP service
+
+- Endpoint: `https://sprintjam.co.uk/mcp`
+- Transport: MCP Streamable HTTP.
+- `create_room` creates a planning room. `join_room` joins an existing room.
+- Both tools return a `roomKey`, `name`, and `sessionToken`. Pass those values to the room tools and keep the session token private.
+- `get_room_state` reads settings, participants, tickets, and voting state. It hides vote values until the room reveals them.
+- `add_ticket`, `update_ticket`, `delete_ticket`, and `select_ticket` manage a room's ticket queue, subject to the room's ticket queue and moderator settings.
+- `cast_vote`, `reveal_votes`, and `reset_votes` manage the current voting round, subject to the room's voting and moderator settings.
+- MCP write tools update the same live room state used by SprintJam participants.
+
+## Source
+
+- [GitHub repository](https://github.com/nicholasgriffintn/sprintjam.co.uk)
+- [Apache 2.0 licence](https://github.com/nicholasgriffintn/sprintjam.co.uk/blob/main/LICENSE)

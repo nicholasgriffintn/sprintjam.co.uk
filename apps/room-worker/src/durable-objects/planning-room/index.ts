@@ -62,6 +62,7 @@ import {
   handleSubmitGameMove as handleSubmitGameMoveHandler,
 } from "./games";
 import { readRoomData } from "./room-helpers";
+import { handleMcpRoomAction } from "./mcp";
 import type { PendingModeratorHandover } from "./moderator-handover";
 import { normalizeRoomData } from "../../lib/room-data";
 import { PlanningPokerJudge } from "../../lib/planning-poker-judge";
@@ -113,6 +114,10 @@ export class PlanningRoom implements PlanningRoomHttpContext {
 
   async fetch(request: Request): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === "/mcp/action" && request.method === "POST") {
+      return handleMcpRoomAction(this, request);
+    }
 
     const upgradeHeader = request.headers.get("Upgrade");
     if (upgradeHeader === "websocket") {

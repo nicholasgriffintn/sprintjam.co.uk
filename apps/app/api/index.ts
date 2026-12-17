@@ -55,6 +55,10 @@ async function handleRequest(
       return createSitemapXmlResponse(url);
     }
 
+    if (url.pathname === "/mcp") {
+      return await env.ROOM_WORKER.fetch(request);
+    }
+
     if (url.pathname.startsWith("/api/")) {
       const path = url.pathname.substring(5); // Remove '/api/'
 
