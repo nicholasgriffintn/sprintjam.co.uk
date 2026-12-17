@@ -3,6 +3,7 @@ import type {
   Fetcher,
   RateLimit,
   D1Database,
+  KVNamespace,
   SendEmail,
 } from "@cloudflare/workers-types";
 
@@ -31,6 +32,7 @@ export interface DispatchWorkerEnv extends BaseEnv {
  * Environment for the room worker
  */
 export interface RoomWorkerEnv extends BaseEnv {
+  OAUTH_KV?: KVNamespace;
   JOIN_RATE_LIMITER: RateLimit;
   FEEDBACK_RATE_LIMITER: RateLimit;
   OAUTH_RATE_LIMITER: RateLimit;

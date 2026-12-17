@@ -55,7 +55,12 @@ async function handleRequest(
       return createSitemapXmlResponse(url);
     }
 
-    if (url.pathname === "/mcp") {
+    if (
+      url.pathname === "/mcp" ||
+      url.pathname === "/authorize" ||
+      url.pathname.startsWith("/oauth/") ||
+      url.pathname.startsWith("/.well-known/oauth-")
+    ) {
       return await env.ROOM_WORKER.fetch(request);
     }
 

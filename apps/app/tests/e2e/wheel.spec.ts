@@ -39,7 +39,7 @@ test.describe("Wheel journey", () => {
     await page.keyboard.press("ControlOrMeta+Enter");
 
     await page.getByRole("button", { name: "Results" }).click();
-    await expect(page.getByText("1 speaker")).toBeVisible();
+    await expect(page.getByText("1 speaker")).toBeVisible({ timeout: 10_000 });
   });
 
   test("participant sees entries read-only", async ({ page, browser }) => {

@@ -16,6 +16,7 @@ import { jsonError } from "../../lib/response";
 export async function createRoomController(
   request: CfRequest,
   env: RoomWorkerEnv,
+  options?: { workspaceUserId?: number },
 ): Promise<CfResponse> {
   const body = await request.json<{
     name?: string;
@@ -83,10 +84,9 @@ export async function createRoomController(
     }
   }
 
-  const workspaceUserId = await resolveWorkspaceUserId(
-    request,
-    env.AUTH_WORKER,
-  );
+  const workspaceUserId =
+    options?.workspaceUserId ??
+    (await resolveWorkspaceUserId(request, env.AUTH_WORKER));
   const roomKey = generateRoomKey();
   const roomObject = getRoomStub(env, roomKey);
 
@@ -110,6 +110,7 @@ export async function createRoomController(
 export async function joinRoomController(
   request: CfRequest,
   env: RoomWorkerEnv,
+  options?: { workspaceUserId?: number },
 ): Promise<CfResponse> {
   const body = await request.json<{
     name?: string;
@@ -130,10 +131,9 @@ export async function joinRoomController(
     return jsonError("Name and room key are required");
   }
 
-  const workspaceUserId = await resolveWorkspaceUserId(
-    request,
-    env.AUTH_WORKER,
-  );
+  const workspaceUserId =
+    options?.workspaceUserId ??
+    (await resolveWorkspaceUserId(request, env.AUTH_WORKER));
   const roomObject = getRoomStub(env, roomKey);
 
   return roomObject.fetch(

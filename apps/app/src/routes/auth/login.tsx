@@ -19,6 +19,11 @@ export default function LoginRoute() {
 
   const completeRedirect = useCallback(async () => {
     await refreshAuth();
+    const mcpReturnTo = getMcpReturnTo();
+    if (mcpReturnTo) {
+      window.location.assign(mcpReturnTo);
+      return;
+    }
     const returnUrl = getReturnUrl();
     clearReturnUrl();
     if (returnUrl) {
@@ -113,4 +118,22 @@ export default function LoginRoute() {
       </AuthProvider>
     </AuthPage>
   );
+}
+
+function getMcpReturnTo() {
+  const value = new URLSearchParams(window.location.search).get("returnTo");
+  if (!value) return null;
+
+  try {
+    const target = new URL(value, window.location.origin);
+    if (
+      target.origin !== window.location.origin ||
+      target.pathname !== "/authorize"
+    ) {
+      return null;
+    }
+    return `${target.pathname}${target.search}${target.hash}`;
+  } catch {
+    return null;
+  }
 }

@@ -1,6 +1,6 @@
 import type { Request as CfRequest } from "@cloudflare/workers-types";
 import type { RoomWorkerEnv } from "@sprintjam/types";
-import { getRoomSessionToken, getRoomStub } from "@sprintjam/utils";
+import { getRoomStub } from "@sprintjam/utils";
 import { z } from "zod";
 
 import {
@@ -24,26 +24,38 @@ const controllerResponseSchema = z
 export async function createMcpRoom(
   request: Request,
   env: RoomWorkerEnv,
+  workspaceUserId: number,
+  defaultName: string,
   input: z.infer<typeof createRoomInputSchema>,
 ) {
   const response = await createRoomController(
-    createControllerRequest(request, input),
+    createControllerRequest(request, {
+      ...input,
+      name: input.name ?? defaultName,
+    }),
     env,
+    { workspaceUserId },
   );
-  return getRoomCredentials(response, input.name);
+  return getRoomResult(response);
 }
 
 export async function joinMcpRoom(
   request: Request,
   env: RoomWorkerEnv,
+  workspaceUserId: number,
+  defaultName: string,
   input: z.infer<typeof joinRoomInputSchema>,
 ) {
   await checkJoinRateLimit(request, env);
   const response = await joinRoomController(
-    createControllerRequest(request, input),
+    createControllerRequest(request, {
+      ...input,
+      name: input.name ?? defaultName,
+    }),
     env,
+    { workspaceUserId },
   );
-  return getRoomCredentials(response, input.name);
+  return getRoomResult(response);
 }
 
 export async function executeRoomAction(
@@ -91,7 +103,7 @@ function createControllerRequest(request: Request, body: unknown): CfRequest {
   }) as unknown as CfRequest;
 }
 
-async function getRoomCredentials(response: Response, name: string) {
+async function getRoomResult(response: Response) {
   const parsedBody = controllerResponseSchema.safeParse(await response.json());
   if (!parsedBody.success) {
     throw new Error("SprintJam returned an invalid room response");
@@ -102,25 +114,13 @@ async function getRoomCredentials(response: Response, name: string) {
   }
 
   const roomKey = parsedBody.data.room?.key;
-  const sessionCookie = response.headers.get("Set-Cookie");
-  const sessionToken = sessionCookie
-    ? getRoomSessionToken(
-        new Request("https://internal", {
-          headers: { Cookie: sessionCookie },
-        }),
-      )
-    : null;
-
-  if (!roomKey || !sessionToken) {
-    throw new Error("SprintJam did not return room access details");
+  if (!roomKey) {
+    throw new Error("SprintJam did not return room details");
   }
 
   return {
     roomKey,
-    name,
-    sessionToken,
-    message:
-      "Pass roomKey, name, and sessionToken to the other room tools. Keep sessionToken private.",
+    message: "Use roomKey with the other room tools.",
   };
 }
 

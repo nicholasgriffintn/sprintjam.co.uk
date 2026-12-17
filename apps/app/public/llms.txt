@@ -23,8 +23,10 @@ Planning rooms support Fibonacci and other voting scales, structured voting, tic
 
 - Endpoint: `https://sprintjam.co.uk/mcp`
 - Transport: MCP Streamable HTTP.
-- `create_room` creates a planning room. `join_room` joins an existing room.
-- Both tools return a `roomKey`, `name`, and `sessionToken`. Pass those values to the room tools and keep the session token private.
+- Authentication: OAuth 2.1 with SprintJam account sign-in and user consent.
+- `mcp:read` grants access to room state. `mcp:write` grants access to create and join rooms, manage tickets, and vote.
+- `create_room` creates a planning room. `join_room` joins an existing room; protected rooms require their passcode.
+- Room tools act as the signed-in SprintJam user. That user must join a room before reading or changing its state.
 - `get_room_state` reads settings, participants, tickets, and voting state. It hides vote values until the room reveals them.
 - `add_ticket`, `update_ticket`, `delete_ticket`, and `select_ticket` manage a room's ticket queue, subject to the room's ticket queue and moderator settings.
 - `cast_vote`, `reveal_votes`, and `reset_votes` manage the current voting round, subject to the room's voting and moderator settings.

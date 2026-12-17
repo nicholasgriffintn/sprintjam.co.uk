@@ -2,7 +2,7 @@ import type { RoomData } from "@sprintjam/types";
 import { createJsonResponse } from "@sprintjam/utils";
 
 import type { PlanningRoom } from ".";
-import { anonymizeRoomData, findCanonicalUserName } from "../../lib/room-data";
+import { anonymizeRoomData } from "../../lib/room-data";
 import { mcpRoomActionSchema } from "../../lib/mcp-schema";
 
 export async function handleMcpRoomAction(
@@ -30,12 +30,14 @@ export async function handleMcpRoomAction(
     return createJsonResponse({ error: "Room not found" }, 404);
   }
 
-  const userName = findCanonicalUserName(roomData, action.name);
-  if (
-    !userName ||
-    !room.repository.validateSessionToken(userName, action.sessionToken)
-  ) {
-    return createJsonResponse({ error: "Invalid room session" }, 401);
+  const userName = room.repository.findUserNameByWorkspaceId(
+    action.workspaceUserId,
+  );
+  if (!userName) {
+    return createJsonResponse(
+      { error: "Join this room before using its tools" },
+      403,
+    );
   }
 
   if (action.action === "get_room_state") {

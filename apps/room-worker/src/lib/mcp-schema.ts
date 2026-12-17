@@ -1,9 +1,7 @@
 import { z } from "zod";
 
-const roomCredentialsSchema = z.object({
+const roomKeySchema = z.object({
   roomKey: z.string().trim().min(1).max(100),
-  name: z.string().trim().min(1).max(100),
-  sessionToken: z.string().min(1).max(256),
 });
 
 const ticketCreateSchema = z.object({
@@ -30,36 +28,44 @@ const structuredVoteSchema = z.object({
 });
 
 export const createRoomInputSchema = z.object({
-  name: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1).max(100).optional(),
   passcode: z.string().max(256).optional(),
 });
 
 export const joinRoomInputSchema = z.object({
   roomKey: z.string().trim().min(1).max(100),
-  name: z.string().trim().min(1).max(100),
+  name: z.string().trim().min(1).max(100).optional(),
   passcode: z.string().max(256).optional(),
 });
 
 export const mcpRoomActionSchema = z.discriminatedUnion("action", [
-  roomCredentialsSchema.extend({ action: z.literal("get_room_state") }),
-  roomCredentialsSchema.extend({
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
+    action: z.literal("get_room_state"),
+  }),
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
     action: z.literal("add_ticket"),
     ticket: ticketCreateSchema,
   }),
-  roomCredentialsSchema.extend({
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
     action: z.literal("update_ticket"),
     ticketId: z.number().int().positive(),
     updates: ticketUpdateSchema,
   }),
-  roomCredentialsSchema.extend({
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
     action: z.literal("delete_ticket"),
     ticketId: z.number().int().positive(),
   }),
-  roomCredentialsSchema.extend({
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
     action: z.literal("select_ticket"),
     ticketId: z.number().int().positive(),
   }),
-  roomCredentialsSchema.extend({
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
     action: z.literal("cast_vote"),
     vote: z.union([
       z.string().max(100),
@@ -67,22 +73,28 @@ export const mcpRoomActionSchema = z.discriminatedUnion("action", [
       structuredVoteSchema,
     ]),
   }),
-  roomCredentialsSchema.extend({ action: z.literal("reveal_votes") }),
-  roomCredentialsSchema.extend({ action: z.literal("reset_votes") }),
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
+    action: z.literal("reveal_votes"),
+  }),
+  roomKeySchema.extend({
+    workspaceUserId: z.number().int().positive(),
+    action: z.literal("reset_votes"),
+  }),
 ]);
 
-export const roomCredentialsInputSchema = roomCredentialsSchema;
-export const addTicketInputSchema = roomCredentialsSchema.extend({
+export const roomKeyInputSchema = roomKeySchema;
+export const addTicketInputSchema = roomKeySchema.extend({
   ticket: ticketCreateSchema,
 });
-export const updateTicketInputSchema = roomCredentialsSchema.extend({
+export const updateTicketInputSchema = roomKeySchema.extend({
   ticketId: z.number().int().positive(),
   updates: ticketUpdateSchema,
 });
-export const ticketIdInputSchema = roomCredentialsSchema.extend({
+export const ticketIdInputSchema = roomKeySchema.extend({
   ticketId: z.number().int().positive(),
 });
-export const castVoteInputSchema = roomCredentialsSchema.extend({
+export const castVoteInputSchema = roomKeySchema.extend({
   vote: z.union([
     z.string().max(100),
     z.number().finite(),

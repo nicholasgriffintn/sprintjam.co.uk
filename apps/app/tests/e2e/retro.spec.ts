@@ -130,6 +130,11 @@ test.describe("Retro — board collaboration", () => {
     try {
       await participantRoom.addCard("Start", cardText);
       await participantRoom.addCard("Continue", movedCardText);
+      await participantRoom.addCard("Start", groupedLaterCardText);
+      await expect(
+        facilitatorRoom.getPage().getByTestId("retro-card-hidden-content"),
+      ).toHaveCount(3);
+      await facilitatorRoom.nextPhase();
       await facilitatorRoom.expectCardVisible(cardText);
       await facilitatorRoom.editCard(cardText, editedCardText);
       await facilitatorRoom.moveCard(movedCardText, "Start");
@@ -137,14 +142,12 @@ test.describe("Retro — board collaboration", () => {
         editedCardText,
         movedCardText,
       ]);
-      await participantRoom.addCard("Start", groupedLaterCardText);
       await facilitatorRoom.addCardToGroup(
         "Start",
         groupedLaterCardText,
         editedCardText,
       );
 
-      await facilitatorRoom.nextPhase();
       await facilitatorRoom.voteForCard(editedCardText);
       await participantRoom.voteForCard(editedCardText);
       await facilitatorRoom.expectCardVoteCount(editedCardText, 2);

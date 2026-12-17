@@ -13,7 +13,6 @@ import {
   handleRoomApiRoute,
   handleRoomWebSocket,
 } from "../controllers/room/api-controller";
-import { handleMcpRequest } from "../controllers/mcp";
 
 export async function handleRequest(
   request: CfRequest,
@@ -29,10 +28,6 @@ export async function handleRequest(
 
     if (pathname === "/ws") {
       return await handleRoomWebSocket(request, env);
-    }
-
-    if (pathname === "/mcp") {
-      return handleMcpRequest(request, env);
     }
 
     if (pathname.startsWith("/api/")) {

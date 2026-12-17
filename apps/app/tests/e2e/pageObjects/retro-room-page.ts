@@ -80,7 +80,9 @@ export class RetroRoomPage {
     await expect(async () => {
       const card = this.getCard(cardText);
       await expect(card).toBeVisible();
-      await card.dragTo(this.getColumnDropZone(columnTitle));
+      await card
+        .getByRole("button", { name: `Drag ${cardText}` })
+        .dragTo(this.getColumnDropZone(columnTitle));
       await expect(
         this.getColumn(columnTitle).filter({ hasText: cardText }),
       ).toBeVisible();
@@ -96,7 +98,9 @@ export class RetroRoomPage {
         throw new Error("Drag grouping needs at least two cards");
       }
 
-      await this.getCard(sourceText).dragTo(this.getCard(targetText));
+      await this.getCard(sourceText)
+        .getByRole("button", { name: `Drag ${sourceText}` })
+        .dragTo(this.getCard(targetText));
 
       const group = column.getByTestId("retro-card-group").filter({
         has: this.getCard(targetText),
@@ -125,7 +129,9 @@ export class RetroRoomPage {
         has: this.getCard(existingGroupCardText),
       });
       await expect(group).toBeVisible();
-      await card.dragTo(group);
+      await card
+        .getByRole("button", { name: `Drag ${cardText}` })
+        .dragTo(group);
 
       await expect(
         group.getByTestId("retro-card").filter({ hasText: cardText }),
