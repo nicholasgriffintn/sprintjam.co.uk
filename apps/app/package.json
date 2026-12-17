@@ -42,26 +42,26 @@
     "qrcode.react": "4.2.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "react-router": "^7.18.2",
+    "react-router": "^7.18.5",
     "tailwindcss": "4.1.14",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.1",
     "@cloudflare/vite-plugin": "1.57.3",
-    "@cloudflare/workers-types": "5.20260922.1",
+    "@cloudflare/workers-types": "5.20261216.1",
     "@playwright/test": "1.57.0",
-    "@react-router/dev": "^7.18.2",
+    "@react-router/dev": "^7.18.5",
     "@tailwindcss/vite": "4.2.4",
     "@testing-library/react": "16.3.2",
-    "@types/node": "26.4.1",
+    "@types/node": "26.6.12",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.2",
     "jsdom": "27.4.0",
     "typescript": "5.9.3",
-    "vite": "7.3.5",
-    "vitest": "4.1.10",
-    "wrangler": "4.136.3"
+    "vite": "7.3.8",
+    "vitest": "4.1.12",
+    "wrangler": "4.175.0"
   }
 }

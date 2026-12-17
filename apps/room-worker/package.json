@@ -17,18 +17,20 @@
     "generate:types": "wrangler types --include-runtime=false"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
     "@sentry/cloudflare": "^10.75.2",
     "@sprintjam/db": "workspace:*",
     "@sprintjam/services": "workspace:*",
     "@sprintjam/types": "workspace:*",
     "@sprintjam/utils": "workspace:*",
-    "drizzle-orm": "0.45.2"
+    "drizzle-orm": "0.45.4",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20260922.1",
-    "drizzle-kit": "0.31.8",
+    "@cloudflare/workers-types": "5.20261216.1",
+    "drizzle-kit": "0.31.11",
     "typescript": "5.9.3",
-    "vitest": "4.1.10",
-    "wrangler": "4.136.3"
+    "vitest": "4.1.12",
+    "wrangler": "4.175.0"
   }
 }
