@@ -182,8 +182,7 @@ export function TicketQueueSettings({
               options={externalServiceOptions}
             />
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              AI assistants can also add tickets to this room over MCP,
-              whichever provider you choose.{" "}
+              AI assistants can also add tickets over MCP.{" "}
               <McpGuideLink>Set one up</McpGuideLink>
             </p>
 

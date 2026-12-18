@@ -1,4 +1,4 @@
-import { Bot } from "lucide-react";
+import { cn } from "@/lib/cn";
 
 const tickets = [
   { id: "SPRT-142", title: "Strudel toggle", source: "Linear", points: 5 },
@@ -6,7 +6,7 @@ const tickets = [
   {
     id: "SPRT-147",
     title: "Queue edge cases",
-    source: "Assistant",
+    source: "AI assistant",
     points: 8,
   },
 ] as const;
@@ -28,16 +28,16 @@ export function BacklogQueuePreview() {
               <span className="block truncate">
                 {id} {title}
               </span>
-              {source === "Assistant" ? (
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wide text-violet-200">
-                  <Bot className="h-3 w-3" aria-hidden="true" />
-                  Added by assistant
-                </span>
-              ) : (
-                <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                  From {source}
-                </span>
-              )}
+              <span
+                className={cn(
+                  "block text-[10px] font-semibold uppercase tracking-wide",
+                  source === "AI assistant"
+                    ? "text-violet-300"
+                    : "text-slate-400",
+                )}
+              >
+                From {source}
+              </span>
             </span>
             <span className="shrink-0 rounded-full bg-brand-500/30 px-2 py-0.5 font-semibold text-brand-100">
               {points} pts

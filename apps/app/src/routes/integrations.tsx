@@ -115,15 +115,17 @@ const IntegrationsRoute = () => {
             <p className="text-lg text-slate-600 dark:text-slate-300">
               Connect Jira, Linear, or GitHub through your workspace. Keep
               estimates in sync, avoid duplicate work, and stay privacy-first.
-              Integrations are managed per team in your workspace settings, and
-              AI assistants connect per person over MCP.
+              Integrations are managed per team in your workspace settings.
             </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {providers.map(({ name, description, screen, badge }) => (
-              <SurfaceCard key={name} className="h-full text-left">
-                <div className="mb-3 inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-200 dark:ring-brand-300/30">
+              <SurfaceCard
+                key={name}
+                className="flex h-full flex-col text-left"
+              >
+                <div className="mb-3 inline-flex items-center self-start rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-200 dark:ring-brand-300/30">
                   {badge}
                 </div>
                 <h2 className="text-xl font-semibold text-slate-900 dark:text-white">
@@ -132,7 +134,7 @@ const IntegrationsRoute = () => {
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                   {description}
                 </p>
-                <div className="mt-6">
+                <div className="mt-auto pt-6">
                   <button
                     type="button"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:translate-x-1 dark:text-brand-200"

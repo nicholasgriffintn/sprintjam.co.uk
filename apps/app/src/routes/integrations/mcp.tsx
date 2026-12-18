@@ -16,11 +16,10 @@ import { Footer } from "@/components/layout/Footer";
 import { PageSection } from "@/components/layout/PageBackground";
 import { MarketingCardHeading } from "@/components/marketing/MarketingCardHeading";
 import { McpConversationPreview } from "@/components/mcp/McpConversationPreview";
-import { CopyField } from "@/components/ui/CopyField";
+import { McpSetupSteps } from "@/components/mcp/McpSetupSteps";
 import { SurfaceCard } from "@/components/ui/SurfaceCard";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
 import { SITE_NAME } from "@/constants";
-import { getMcpEndpointUrl } from "@/lib/mcp";
 import { createMeta } from "@/utils/route-meta";
 
 export const meta = createMeta("integrationsMcp");
@@ -53,23 +52,6 @@ const capabilities = [
       "Summarise who is here, what is queued, and how the last round landed without leaving your assistant.",
     icon: ScanEye,
     tools: ["get_room_state"],
-  },
-];
-
-const steps = [
-  {
-    title: "Add the server",
-    detail:
-      "Add SprintJam as a remote MCP server or custom connector in your client using the URL below.",
-  },
-  {
-    title: "Sign in and approve",
-    detail: `Your client opens ${SITE_NAME} so you can sign in, review the access it is asking for, and approve.`,
-  },
-  {
-    title: "Ask in plain language",
-    detail:
-      "Mention a room code or ask for a new room. Your assistant picks the right tools.",
   },
 ];
 
@@ -164,38 +146,7 @@ const McpIntegrationRoute = () => {
               Three steps from your client to the room
             </h2>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {steps.map(({ title, detail }, index) => (
-              <SurfaceCard key={title} className="h-full text-left">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-50 text-sm font-semibold text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-200 dark:ring-brand-300/30">
-                    {index + 1}
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
-                    {title}
-                  </h3>
-                </div>
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-                  {detail}
-                </p>
-              </SurfaceCard>
-            ))}
-          </div>
-          <SurfaceCard variant="subtle" className="text-left">
-            <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] md:items-end">
-              <CopyField
-                label="Server URL"
-                value={getMcpEndpointUrl()}
-                copyLabel="Copy MCP server URL"
-                successMessage="Server URL copied"
-                errorMessage="Couldn't copy server URL"
-                monospace
-              />
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                Streamable HTTP transport with OAuth. No API keys to manage.
-              </p>
-            </div>
-          </SurfaceCard>
+          <McpSetupSteps />
         </section>
 
         <section className="space-y-4">
@@ -285,15 +236,15 @@ const McpIntegrationRoute = () => {
           <div className="grid gap-4 md:grid-cols-[1.5fr_auto] md:items-center">
             <div className="space-y-2">
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-brand-600">
-                Already in a room?
+                Try it
               </p>
               <h3 className="text-2xl font-semibold text-slate-900 dark:text-white">
-                Bring your assistant into the session
+                Bring your assistant into your next session
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                Give your assistant the room code from the header. Tickets it
-                adds are labelled Assistant in the queue, so the team always
-                knows where they came from.
+                Start or join a room, then give your assistant the room code
+                from the header. Tickets it adds are labelled Assistant in the
+                queue, so the team always knows where they came from.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 md:justify-end">

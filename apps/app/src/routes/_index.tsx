@@ -340,9 +340,8 @@ const WelcomeRoute = () => {
                   access managed at the team level so admins stay in control.
                 </p>
                 <p className="text-sm text-slate-600 dark:text-slate-300">
-                  Working from a doc or a chat instead? Connect your AI
-                  assistant over MCP and it can queue tickets straight into the
-                  room.
+                  Planning from a doc or chat? Your AI assistant can queue
+                  tickets over MCP too.
                 </p>
                 <div className="flex flex-wrap gap-x-6 gap-y-2">
                   <button

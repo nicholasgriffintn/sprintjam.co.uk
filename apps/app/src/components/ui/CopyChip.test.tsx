@@ -2,7 +2,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { CopyField } from "@/components/ui/CopyField";
+import { CopyChip } from "@/components/ui/CopyChip";
 
 const { copyText, toastSuccess, toastError } = vi.hoisted(() => ({
   copyText: vi.fn(),
@@ -17,8 +17,7 @@ vi.mock("@/components/ui/Toast", () => ({
 
 const renderField = () =>
   render(
-    <CopyField
-      label="Prompt"
+    <CopyChip
       value="Join SprintJam room ABC123"
       copyLabel="Copy prompt"
       successMessage="Prompt copied"
@@ -26,7 +25,7 @@ const renderField = () =>
     />,
   );
 
-describe("CopyField", () => {
+describe("CopyChip", () => {
   afterEach(() => {
     vi.clearAllMocks();
     vi.spyOn(console, "error").mockRestore();

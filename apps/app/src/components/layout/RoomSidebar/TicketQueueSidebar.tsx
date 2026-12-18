@@ -154,7 +154,7 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
               >
                 {ticket.ticketId}
               </span>
-              <TicketOriginBadge ticket={ticket} />
+              <TicketOriginBadge ticket={ticket} compact />
             </div>
             {!isPendingRow && ticket.title && (
               <div
@@ -366,7 +366,7 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
                               >
                                 {ticket.ticketId}
                               </span>
-                              <TicketOriginBadge ticket={ticket} />
+                              <TicketOriginBadge ticket={ticket} compact />
                             </div>
                             <div className="min-h-5">
                               {ticket.title && (
@@ -403,9 +403,8 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
             {showProviderHint && (
               <div className="mt-auto grid max-w-full items-center gap-2 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 sm:grid-cols-[1fr_auto]">
                 <span>
-                  Connect Jira, Linear, or GitHub in Settings to import tickets,
-                  or <McpGuideLink>let your AI assistant add them</McpGuideLink>
-                  .
+                  Add tickets from Jira, Linear, GitHub, or your{" "}
+                  <McpGuideLink>AI assistant</McpGuideLink>.
                 </span>
                 {canConfigureProvider && (
                   <div className="justify-self-end">
