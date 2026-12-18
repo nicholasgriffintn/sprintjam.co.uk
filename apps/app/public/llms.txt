@@ -9,6 +9,7 @@ SprintJam runs on Cloudflare Workers and Durable Objects. Teams can create rooms
 - [Home](https://sprintjam.co.uk/): create or join a room.
 - [Guides](https://sprintjam.co.uk/guides): guidance for using SprintJam.
 - [Integrations](https://sprintjam.co.uk/integrations): Jira, Linear, and GitHub integrations.
+- [MCP server](https://sprintjam.co.uk/integrations/mcp): connect AI assistants to SprintJam.
 - [FAQ](https://sprintjam.co.uk/faq): common product questions.
 - [Changelog](https://sprintjam.co.uk/changelog): product updates.
 - [Privacy](https://sprintjam.co.uk/privacy): privacy information.

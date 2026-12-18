@@ -12,6 +12,7 @@ import type {
   BroadcastMessage,
   SessionInfo,
   StructuredVote,
+  TicketOrigin,
   TicketQueueItem,
   RoomGameType,
 } from "@sprintjam/types";
@@ -227,8 +228,12 @@ export class PlanningRoom implements PlanningRoomHttpContext {
     return handleNextTicketHandler(this, userName);
   }
 
-  async handleAddTicket(userName: string, ticket: Partial<TicketQueueItem>) {
-    return handleAddTicketHandler(this, userName, ticket);
+  async handleAddTicket(
+    userName: string,
+    ticket: Partial<TicketQueueItem>,
+    createdVia?: TicketOrigin,
+  ) {
+    return handleAddTicketHandler(this, userName, ticket, createdVia);
   }
 
   async handleUpdateTicket(

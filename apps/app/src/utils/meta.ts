@@ -1,3 +1,5 @@
+import { SITE_ORIGIN } from "@/constants";
+
 export const INDEX_ROBOTS = "index, follow, max-image-preview:large";
 export const NOINDEX_ROBOTS = "noindex, nofollow";
 
@@ -22,8 +24,6 @@ interface ApplyPageMetaOptions {
   pathname?: string;
   origin?: string;
 }
-
-const SITE_ORIGIN = "https://sprintjam.co.uk";
 
 export function applyPageMeta(
   config: MetaTagConfig,

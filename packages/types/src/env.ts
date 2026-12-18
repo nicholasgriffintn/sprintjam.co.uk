@@ -53,6 +53,7 @@ export interface RoomWorkerEnv extends BaseEnv {
   AUTH_WORKER: Fetcher;
   STATS_INGEST_TOKEN?: string;
   INTERNAL_API_SECRET?: string;
+  MCP_ORIGIN?: string;
 }
 
 /**

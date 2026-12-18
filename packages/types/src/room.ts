@@ -186,6 +186,8 @@ export interface TicketVote {
   votedAt: number;
 }
 
+export type TicketOrigin = "app" | "mcp";
+
 export interface TicketQueueItem {
   id: number;
   roomKey: string;
@@ -210,6 +212,7 @@ export interface TicketQueueItem {
     | "none";
   externalServiceId?: string | null;
   externalServiceMetadata?: string | null;
+  createdVia?: TicketOrigin;
 }
 
 export type TicketQueueWithVotes = TicketQueueItem & {

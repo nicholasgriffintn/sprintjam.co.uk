@@ -42,6 +42,13 @@ const providers = [
     screen: "integrationsGithub",
     badge: "Built for OSS and teams",
   },
+  {
+    name: "MCP",
+    description:
+      "Connect Claude, Cursor, or any MCP client to create rooms, queue tickets, and run voting rounds from your AI assistant.",
+    screen: "integrationsMcp",
+    badge: "For AI assistants",
+  },
 ] satisfies Array<{
   name: string;
   description: string;
@@ -108,11 +115,12 @@ const IntegrationsRoute = () => {
             <p className="text-lg text-slate-600 dark:text-slate-300">
               Connect Jira, Linear, or GitHub through your workspace. Keep
               estimates in sync, avoid duplicate work, and stay privacy-first.
-              Integrations are managed per team in your workspace settings.
+              Integrations are managed per team in your workspace settings, and
+              AI assistants connect per person over MCP.
             </p>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {providers.map(({ name, description, screen, badge }) => (
               <SurfaceCard key={name} className="h-full text-left">
                 <div className="mb-3 inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:text-brand-200 dark:ring-brand-300/30">

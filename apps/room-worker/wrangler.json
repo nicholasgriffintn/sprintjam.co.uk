@@ -17,7 +17,8 @@
 	},
 	"vars": {
 		"ENVIRONMENT": "production",
-		"ENABLE_JOIN_RATE_LIMIT": "true"
+		"ENABLE_JOIN_RATE_LIMIT": "true",
+		"MCP_ORIGIN": "https://sprintjam.co.uk"
 	},
 	"durable_objects": {
 		"bindings": [
@@ -99,7 +100,8 @@
 		"development": {
 			"vars": {
 				"ENVIRONMENT": "development",
-				"ENABLE_JOIN_RATE_LIMIT": "false"
+				"ENABLE_JOIN_RATE_LIMIT": "false",
+				"MCP_ORIGIN": "http://localhost:5173"
 			},
 			"durable_objects": {
 				"bindings": [

@@ -63,6 +63,7 @@ export class PlanningRoomTicketStore {
       externalService: row.externalService ?? "none",
       externalServiceId: row.externalServiceId ?? undefined,
       externalServiceMetadata: row.externalServiceMetadata ?? undefined,
+      createdVia: row.createdVia,
       votes,
     };
   }
@@ -172,6 +173,7 @@ export class PlanningRoomTicketStore {
         externalServiceMetadata: serializeJSON(
           ticket.externalServiceMetadata ?? null,
         ),
+        createdVia: ticket.createdVia ?? "app",
       })
       .returning({ id: ticketQueue.id })
       .all();

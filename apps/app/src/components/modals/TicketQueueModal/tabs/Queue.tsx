@@ -8,6 +8,7 @@ import { getGithubMetadata } from "@/utils/github";
 import { getJiraMetadata } from "@/utils/jira";
 import { getLinearMetadata } from "@/utils/linear";
 import { ExternalServiceBadge } from "@/components/ExternalServiceBadge";
+import { TicketOriginBadge } from "@/components/TicketOriginBadge";
 import { Button } from "@/components/ui/Button";
 import { ScrollArea } from "@/components/ui";
 import {
@@ -201,9 +202,7 @@ export function TicketQueueModalQueueTab({
     }
   };
 
-  const renderBadge = (ticket?: TicketQueueItem) => {
-    if (!ticket) return null;
-
+  const renderProviderBadge = (ticket: TicketQueueItem) => {
     if (ticket.externalService === "jira") {
       return (
         <ExternalServiceBadge
@@ -236,6 +235,14 @@ export function TicketQueueModalQueueTab({
 
     return null;
   };
+
+  const renderBadge = (ticket?: TicketQueueItem) =>
+    ticket ? (
+      <>
+        {renderProviderBadge(ticket)}
+        <TicketOriginBadge ticket={ticket} />
+      </>
+    ) : null;
 
   return (
     <>

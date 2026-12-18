@@ -6,6 +6,7 @@ import { BetaBadge } from "@/components/BetaBadge";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { McpGuideLink } from "@/components/mcp/McpGuideLink";
 import { TeamIntegrationBanner } from "./TeamIntegrationBanner";
 
 export function TicketQueueSettings({
@@ -180,6 +181,11 @@ export function TicketQueueSettings({
               className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"
               options={externalServiceOptions}
             />
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              AI assistants can also add tickets to this room over MCP,
+              whichever provider you choose.{" "}
+              <McpGuideLink>Set one up</McpGuideLink>
+            </p>
 
             {!teamId && localSettings.externalService !== "none" && (
               <div className="rounded-lg border border-amber-200 bg-amber-50/50 p-3 dark:border-amber-800/50 dark:bg-amber-900/20">

@@ -1,6 +1,4 @@
-import { SITE_NAME } from "@/constants";
-
-const SITE_ORIGIN = "https://sprintjam.co.uk";
+import { SITE_NAME, SITE_ORIGIN } from "@/constants";
 
 function getAbsoluteUrl(path: string = ""): string {
   return new URL(path, SITE_ORIGIN).toString();

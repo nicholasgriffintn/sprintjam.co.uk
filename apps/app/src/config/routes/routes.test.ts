@@ -137,6 +137,9 @@ describe("navigation", () => {
       expect(parsePath("/integrations/github")).toEqual({
         screen: "integrationsGithub",
       });
+      expect(parsePath("/integrations/mcp")).toEqual({
+        screen: "integrationsMcp",
+      });
     });
 
     it("parses guide routes", () => {

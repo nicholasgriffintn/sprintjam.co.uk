@@ -13,6 +13,7 @@ import { getVoteSummary, calculateStoryPointsFromVotes } from "@/utils/votes";
 import { downloadCsv } from "@/utils/csv";
 import { buildCsv } from "@/components/modals/TicketQueueModal/utils/csv";
 import { ExternalServiceBadge } from "@/components/ExternalServiceBadge";
+import { TicketOriginBadge } from "@/components/TicketOriginBadge";
 import { Button } from "@/components/ui/Button";
 import { ScrollArea } from "@/components/ui";
 
@@ -272,7 +273,7 @@ export function TicketQueueModalCompletedTab({
     downloadCsv(`${ticket.ticketId}-votes.csv`, csv);
   };
 
-  const renderBadge = (ticket: TicketQueueItem) => {
+  const renderProviderBadge = (ticket: TicketQueueItem) => {
     if (ticket.externalService === "jira")
       return (
         <ExternalServiceBadge
@@ -299,6 +300,13 @@ export function TicketQueueModalCompletedTab({
       );
     return null;
   };
+
+  const renderBadge = (ticket: TicketQueueItem) => (
+    <>
+      {renderProviderBadge(ticket)}
+      <TicketOriginBadge ticket={ticket} />
+    </>
+  );
 
   const roundHistoryEntries = (roundHistory ?? []).slice().reverse();
   const hasTicketHistory = completedTickets.length > 0;

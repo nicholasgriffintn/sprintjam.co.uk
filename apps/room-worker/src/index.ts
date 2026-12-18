@@ -6,7 +6,7 @@ import type {
 import type { RoomWorkerEnv } from "@sprintjam/types/env";
 import * as Sentry from "@sentry/cloudflare";
 
-import { mcpOAuthProvider, withMcpOAuthCors } from "./controllers/mcp-oauth";
+import { getMcpOAuthProvider, withMcpOAuthCors } from "./controllers/mcp-oauth";
 import { PlanningRoom } from "./durable-objects/planning-room";
 import { checkOAuthRateLimit } from "./lib/rate-limit";
 
@@ -46,7 +46,11 @@ export default Sentry.withSentry<RoomWorkerEnv, unknown>(
         }
       }
 
-      const response = await mcpOAuthProvider.fetch(request, env, context);
+      const response = await getMcpOAuthProvider(env).fetch(
+        request,
+        env,
+        context,
+      );
       return url.pathname === "/mcp" ? withMcpOAuthCors(response) : response;
     },
   },

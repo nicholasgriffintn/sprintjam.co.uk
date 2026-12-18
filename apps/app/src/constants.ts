@@ -34,6 +34,8 @@ export const SENTRY_DSN =
 
 export const SITE_NAME = "SprintJam";
 
+export const SITE_ORIGIN = "https://sprintjam.co.uk";
+
 export const getRecoveryPasskeyStorageKey = (
   feature: "room" | "standup" | "wheel" | "retro",
   sessionKey: string,

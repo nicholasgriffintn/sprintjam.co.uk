@@ -61,7 +61,7 @@ export async function handleMcpRoomAction(
       ) {
         return createJsonResponse({ error: "Ticket already exists" }, 409);
       }
-      await room.handleAddTicket(userName, action.ticket);
+      await room.handleAddTicket(userName, action.ticket, "mcp");
       break;
     }
     case "update_ticket": {

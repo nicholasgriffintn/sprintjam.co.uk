@@ -18,7 +18,7 @@ import { handleRequest } from "../routes/router";
 import { handleMcpRequest } from "./mcp";
 import type { McpOAuthUser } from "./mcp-tools";
 
-const mcpResource = "https://sprintjam.co.uk/mcp";
+const DEFAULT_MCP_ORIGIN = "https://sprintjam.co.uk";
 
 const oauthContextSchema = z.object({
   props: z.object({
@@ -61,61 +61,93 @@ const writeToolNames = new Set([
   "reset_votes",
 ]);
 
-const oauthOptions: OAuthProviderOptions<RoomWorkerEnv> = {
-  apiRoute: "/mcp",
-  apiHandler: {
-    async fetch(request, env, context) {
-      const oauthContext = oauthContextSchema.safeParse(context);
-      if (!oauthContext.success) {
-        return Response.json(
-          { error: "Invalid OAuth context" },
-          { status: 401 },
-        );
-      }
+function createOAuthOptions(
+  origin: string,
+): OAuthProviderOptions<RoomWorkerEnv> {
+  return {
+    apiRoute: "/mcp",
+    apiHandler: {
+      async fetch(request, env, context) {
+        const oauthContext = oauthContextSchema.safeParse(context);
+        if (!oauthContext.success) {
+          return Response.json(
+            { error: "Invalid OAuth context" },
+            { status: 401 },
+          );
+        }
 
-      if (
-        (await requestNeedsWriteScope(request)) &&
-        !oauthContext.data.auth.scope.includes("mcp:write")
-      ) {
-        return insufficientScope(oauthContext.data.auth, [
-          "mcp:read",
-          "mcp:write",
-        ]);
-      }
+        if (
+          (await requestNeedsWriteScope(request)) &&
+          !oauthContext.data.auth.scope.includes("mcp:write")
+        ) {
+          return insufficientScope(oauthContext.data.auth, [
+            "mcp:read",
+            "mcp:write",
+          ]);
+        }
 
-      const user: McpOAuthUser = oauthContext.data.props;
-      return handleMcpRequest(request, env, user);
+        const user: McpOAuthUser = oauthContext.data.props;
+        return handleMcpRequest(request, env, user);
+      },
     },
-  },
-  defaultHandler: {
-    async fetch(request, env) {
-      if (new URL(request.url).pathname === "/authorize") {
-        return handleMcpAuthorizationRequest(request, env);
-      }
-      return handleRequest(request, env);
+    defaultHandler: {
+      async fetch(request, env) {
+        if (new URL(request.url).pathname === "/authorize") {
+          return handleMcpAuthorizationRequest(request, env);
+        }
+        return handleRequest(request, env);
+      },
     },
-  },
-  authorizeEndpoint: "/authorize",
-  tokenEndpoint: "/oauth/token",
-  clientRegistrationEndpoint: "/oauth/register",
-  scopesSupported: [...MCP_SCOPES],
-  tokenExchangeCallback: mcpTokenLifetime,
-  requiredScopes: ["mcp:read"],
-  resourceMetadata: {
-    resource: mcpResource,
-    authorization_servers: ["https://sprintjam.co.uk"],
-    resource_name: "SprintJam",
-  },
-  clientIdMetadataDocumentEnabled: true,
-};
+    authorizeEndpoint: "/authorize",
+    tokenEndpoint: "/oauth/token",
+    clientRegistrationEndpoint: "/oauth/register",
+    scopesSupported: [...MCP_SCOPES],
+    tokenExchangeCallback: mcpTokenLifetime,
+    requiredScopes: ["mcp:read"],
+    resourceMetadata: {
+      resource: `${origin}/mcp`,
+      authorization_servers: [origin],
+      resource_name: "SprintJam",
+    },
+    clientIdMetadataDocumentEnabled: true,
+  };
+}
 
-export const mcpOAuthProvider = new OAuthProvider(oauthOptions);
+const oauthOptionsByOrigin = new Map<
+  string,
+  OAuthProviderOptions<RoomWorkerEnv>
+>();
+const oauthProvidersByOrigin = new Map<string, OAuthProvider<RoomWorkerEnv>>();
+
+function getMcpOrigin(env: RoomWorkerEnv) {
+  return env.MCP_ORIGIN ?? DEFAULT_MCP_ORIGIN;
+}
+
+function getOAuthOptions(env: RoomWorkerEnv) {
+  const origin = getMcpOrigin(env);
+  let options = oauthOptionsByOrigin.get(origin);
+  if (!options) {
+    options = createOAuthOptions(origin);
+    oauthOptionsByOrigin.set(origin, options);
+  }
+  return options;
+}
+
+export function getMcpOAuthProvider(env: RoomWorkerEnv) {
+  const origin = getMcpOrigin(env);
+  let provider = oauthProvidersByOrigin.get(origin);
+  if (!provider) {
+    provider = new OAuthProvider(getOAuthOptions(env));
+    oauthProvidersByOrigin.set(origin, provider);
+  }
+  return provider;
+}
 
 async function handleMcpAuthorizationRequest(
   request: Request,
   env: RoomWorkerEnv,
 ): Promise<Response> {
-  const oauth = getOAuthApi(oauthOptions, env);
+  const oauth = getOAuthApi(getOAuthOptions(env), env);
   const user = await getWorkspaceUser(request, env);
 
   if (!user) {

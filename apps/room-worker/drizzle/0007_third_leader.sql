@@ -1,0 +1,1 @@
+ALTER TABLE `ticket_queue` ADD `created_via` text DEFAULT 'app' NOT NULL;

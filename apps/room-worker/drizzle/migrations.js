@@ -6,6 +6,7 @@ import m0003 from "./0003_stale_moonstone.sql";
 import m0004 from "./0004_mixed_dragon_lord.sql";
 import m0005 from "./0005_messy_fabian_cortez.sql";
 import m0006 from "./0006_wooden_rockslide.sql";
+import m0007 from "./0007_third_leader.sql";
 
 export default {
   journal,
@@ -17,5 +18,6 @@ export default {
     m0004,
     m0005,
     m0006,
+    m0007,
   },
 };

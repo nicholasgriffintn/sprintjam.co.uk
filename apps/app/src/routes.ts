@@ -16,6 +16,7 @@ export default [
     route("jira", "routes/integrations/jira.tsx"),
     route("linear", "routes/integrations/linear.tsx"),
     route("github", "routes/integrations/github.tsx"),
+    route("mcp", "routes/integrations/mcp.tsx"),
   ]),
   route("guides", "routes/guides.tsx"),
   ...prefix("guides", [

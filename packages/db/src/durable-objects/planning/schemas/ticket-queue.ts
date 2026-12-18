@@ -32,6 +32,9 @@ export const ticketQueue = sqliteTable(
     }).default("none"),
     externalServiceId: text("external_service_id"),
     externalServiceMetadata: text("external_service_metadata"),
+    createdVia: text("created_via", { enum: ["app", "mcp"] })
+      .notNull()
+      .default("app"),
   },
   (table) => ({
     statusOrdinalIdx: index("idx_tickets_status_ordinal").on(

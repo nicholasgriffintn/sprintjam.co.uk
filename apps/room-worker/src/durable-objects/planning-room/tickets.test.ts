@@ -104,3 +104,45 @@ describe("PlanningRoom ticket transitions", () => {
     expect(room.repository.updateTimerConfig).not.toHaveBeenCalled();
   });
 });
+
+describe("PlanningRoom ticket origin", () => {
+  const setupQueueRoom = () => {
+    const room = setupRoom({
+      running: false,
+      seconds: 0,
+      lastUpdateTime: 0,
+      targetDurationSeconds: 120,
+      roundAnchorSeconds: 0,
+      autoResetOnVotesReset: true,
+    });
+    Object.assign(room.repository, {
+      getNextTicketId: vi.fn(() => "SPRINTJAM-001"),
+      getTicketByTicketKey: vi.fn(() => undefined),
+      createTicket: vi.fn((ticket) => ({ id: 1, ...ticket })),
+    });
+    return room;
+  };
+
+  it("records tickets added by MCP tools as created via MCP", async () => {
+    const room = setupQueueRoom();
+
+    await room.handleAddTicket("alice", { title: "Guest checkout" }, "mcp");
+
+    expect(room.repository.createTicket).toHaveBeenCalledWith(
+      expect.objectContaining({ title: "Guest checkout", createdVia: "mcp" }),
+    );
+  });
+
+  it("ignores a client-supplied origin on tickets added in the app", async () => {
+    const room = setupQueueRoom();
+
+    await room.handleAddTicket("alice", {
+      title: "Spoofed",
+      createdVia: "mcp",
+    });
+
+    expect(room.repository.createTicket).toHaveBeenCalledWith(
+      expect.objectContaining({ title: "Spoofed", createdVia: "app" }),
+    );
+  });
+});

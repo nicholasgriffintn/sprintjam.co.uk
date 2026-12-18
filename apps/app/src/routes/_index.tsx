@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/Button";
 import { SurfaceCard } from "@/components/ui/SurfaceCard";
 import { Footer } from "@/components/layout/Footer";
 import { MarketingCardHeading } from "@/components/marketing/MarketingCardHeading";
+import { BacklogQueuePreview } from "@/components/marketing/BacklogQueuePreview";
 import { BetaBadge } from "@/components/BetaBadge";
 import type { AppScreen } from "@/config/routes";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
@@ -338,42 +339,33 @@ const WelcomeRoute = () => {
                   Pull titles, labels, and status into {SITE_NAME} while keeping
                   access managed at the team level so admins stay in control.
                 </p>
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:translate-x-1 dark:text-brand-200"
-                  onClick={() => handleNavigate("integrations")}
-                >
-                  Explore integrations
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  Working from a doc or a chat instead? Connect your AI
+                  assistant over MCP and it can queue tickets straight into the
+                  room.
+                </p>
+                <div className="flex flex-wrap gap-x-6 gap-y-2">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:translate-x-1 dark:text-brand-200"
+                    onClick={() => handleNavigate("integrations")}
+                  >
+                    Explore integrations
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:translate-x-1 dark:text-brand-200"
+                    onClick={() => handleNavigate("integrationsMcp")}
+                    data-testid="homepage-mcp-link"
+                  >
+                    Connect an AI assistant
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
               <div className="relative flex-1 md:max-w-sm">
-                <div className="rounded-xl border border-slate-300/60 bg-slate-900 p-3 text-white shadow-lg ring-1 ring-black/5 dark:border-white/10 dark:bg-black/30 dark:shadow-none dark:ring-white/5">
-                  <div className="flex items-center justify-between text-[11px] text-slate-200">
-                    <span>Selected issues</span>
-                    <span>Sync ready</span>
-                  </div>
-                  <div className="mt-2 space-y-2 text-xs">
-                    <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
-                      <span>SPRT-142 Strudel toggle</span>
-                      <span className="rounded-full bg-brand-500/30 px-2 py-0.5 font-semibold text-brand-100">
-                        5 pts
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
-                      <span>SPRT-143 Passcode rules</span>
-                      <span className="rounded-full bg-brand-500/30 px-2 py-0.5 font-semibold text-brand-100">
-                        3 pts
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
-                      <span>SPRT-147 Queue edge cases</span>
-                      <span className="rounded-full bg-brand-500/30 px-2 py-0.5 font-semibold text-brand-100">
-                        8 pts
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <BacklogQueuePreview />
               </div>
             </div>
           </SurfaceCard>

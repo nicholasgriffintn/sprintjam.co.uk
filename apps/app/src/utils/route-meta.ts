@@ -2,9 +2,9 @@ import type { MetaFunction } from "react-router";
 
 import { getMetaConfig } from "@/config/meta";
 import type { AppScreen } from "@/config/routes";
+import { SITE_ORIGIN } from "@/constants";
 import { INDEX_ROBOTS, type MetaTagConfig } from "@/utils/meta";
 
-const SITE_ORIGIN = "https://sprintjam.co.uk";
 const SITE_NAME = "SprintJam";
 const DEFAULT_SOCIAL_IMAGE_PATH = "/og-image.png";
 const DEFAULT_SOCIAL_IMAGE_WIDTH = 1200;

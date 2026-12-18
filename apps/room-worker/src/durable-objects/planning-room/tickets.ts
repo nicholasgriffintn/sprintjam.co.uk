@@ -1,4 +1,4 @@
-import type { TicketQueueWithVotes } from "@sprintjam/types";
+import type { TicketOrigin, TicketQueueWithVotes } from "@sprintjam/types";
 
 import type { PlanningRoom } from ".";
 import {
@@ -165,6 +165,7 @@ export async function handleAddTicket(
   room: PlanningRoom,
   userName: string,
   ticket: Partial<TicketQueueWithVotes>,
+  createdVia: TicketOrigin = "app",
 ) {
   const roomData = await room.getRoomData();
   if (!roomData) {
@@ -212,6 +213,7 @@ export async function handleAddTicket(
       externalService: externalServiceForTicket,
       externalServiceId: ticket.externalServiceId ?? null,
       externalServiceMetadata: ticket.externalServiceMetadata ?? null,
+      createdVia,
     });
 
     if (newTicket) {

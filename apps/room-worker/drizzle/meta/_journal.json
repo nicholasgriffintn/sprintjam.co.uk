@@ -50,6 +50,13 @@
       "when": 1777201385999,
       "tag": "0006_wooden_rockslide",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1797552378013,
+      "tag": "0007_third_leader",
+      "breakpoints": true
     }
   ]
 }

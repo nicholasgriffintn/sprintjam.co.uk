@@ -129,6 +129,19 @@ export const ROUTE_DEFINITIONS = [
     sitemap: SITEMAP.page,
   },
   {
+    screen: "integrationsMcp",
+    path: "/integrations/mcp",
+    group: "marketing",
+    meta: {
+      title: `MCP Server for AI Assistants - ${SITE_NAME}`,
+      description: `Connect Claude, ChatGPT, Cursor, and other MCP clients to ${SITE_NAME} to create rooms, manage ticket queues, and vote from your AI assistant.`,
+      keywords:
+        "planning poker mcp, mcp server, ai assistant planning poker, model context protocol",
+      ogImage: "/og-image.png",
+    },
+    sitemap: SITEMAP.page,
+  },
+  {
     screen: "guides",
     path: "/guides",
     group: "marketing",

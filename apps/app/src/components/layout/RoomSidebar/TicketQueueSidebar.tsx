@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { ScrollArea } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { BetaBadge } from "@/components/BetaBadge";
+import { McpGuideLink } from "@/components/mcp/McpGuideLink";
+import { TicketOriginBadge } from "@/components/TicketOriginBadge";
 import { calculateStoryPointsFromVotes } from "@/utils/votes";
 
 interface TicketQueueSidebarProps {
@@ -152,6 +154,7 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
               >
                 {ticket.ticketId}
               </span>
+              <TicketOriginBadge ticket={ticket} />
             </div>
             {!isPendingRow && ticket.title && (
               <div
@@ -356,12 +359,15 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
                       >
                         <div className="flex min-w-0 max-w-full items-center justify-between gap-3">
                           <div className="min-w-0 flex-1 space-y-1.5">
-                            <span
-                              className="block truncate font-mono text-sm font-semibold text-slate-900 dark:text-white"
-                              title={ticket.ticketId}
-                            >
-                              {ticket.ticketId}
-                            </span>
+                            <div className="flex min-w-0 items-center gap-2">
+                              <span
+                                className="block truncate font-mono text-sm font-semibold text-slate-900 dark:text-white"
+                                title={ticket.ticketId}
+                              >
+                                {ticket.ticketId}
+                              </span>
+                              <TicketOriginBadge ticket={ticket} />
+                            </div>
                             <div className="min-h-5">
                               {ticket.title && (
                                 <p className="line-clamp-2 break-words text-xs leading-5 text-slate-700 dark:text-slate-200">
@@ -397,7 +403,9 @@ export const TicketQueueSidebar: FC<TicketQueueSidebarProps> = ({
             {showProviderHint && (
               <div className="mt-auto grid max-w-full items-center gap-2 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 sm:grid-cols-[1fr_auto]">
                 <span>
-                  Connect Jira, Linear, or GitHub in Settings to import tickets.
+                  Connect Jira, Linear, or GitHub in Settings to import tickets,
+                  or <McpGuideLink>let your AI assistant add them</McpGuideLink>
+                  .
                 </span>
                 {canConfigureProvider && (
                   <div className="justify-self-end">
